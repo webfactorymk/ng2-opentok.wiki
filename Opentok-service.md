@@ -61,7 +61,7 @@ onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent>
 - [Listens to sessionReconnected event](https://tokbox.com/developer/sdks/js/reference/Session.html#event:sessionReconnected)
 
 `onOpenMediaAccessDialog(): Observable<OTEventBase>` 
-- [Listens to accessDialogOpened event, dispatched when the user has clicked the Allow button, granting the app access to the camera and microphone.](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events)
+- Listens to [accessDialogOpened event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the user has clicked the Allow button, granting the app access to the camera and microphone.
 
 `onMediaAccessDenied(): Observable<OTEventBase>` 
-- [Listens to accessDenied event, dispatched when the user has clicked the Deny button, preventing the app from having access to the camera and microphone.](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events)
+- Listens to [accessDenied event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the user has clicked the Deny button, preventing the app from having access to the camera and microphone.
