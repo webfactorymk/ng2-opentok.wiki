@@ -1,5 +1,6 @@
 Opentok service currently supports video chat only between two entities.
-This service offers the following methods necessary to handle the basic flow of a video chat:
+
+This service offers the methods necessary to handle the basic flow of a video chat. Some of the methods from the Opentok.js library are combined in one method in the flow required from the documentation. This is done in order for the library to work properly and to remove extra implementations for the developers. Here is the documentation of the offered methods:
 
 `isWebRTCSupported():boolean`
 - [Checks if the system supports OpenTok for WebRTC.](https://tokbox.com/developer/sdks/js/reference/OT.html#checkSystemRequirements) 
