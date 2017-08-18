@@ -31,7 +31,7 @@ Here is the documentation of the offered methods:
 
 `onIncomingCall(subscriberTag?: string, subscriberProperties?: {}): Observable<OTStreamEvent>` 
 - [Listens to streamCreated event and subscribes to the stream](https://tokbox.com/developer/sdks/js/reference/Session.html#subscribe)
--Returns [OTStreamEvent](https://tokbox.com/developer/sdks/js/reference/StreamEvent.html) as an observable value.
+- Returns [OTStreamEvent](https://tokbox.com/developer/sdks/js/reference/StreamEvent.html) as an observable value.
 
 `onEndCall(): Observable<OTConnectionEvent> `
 - [Listens to connectionDestroyed events](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html)
@@ -53,7 +53,7 @@ onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent>
 - Returns always observable with value true
 
 `onSignal(signalType?: string):Observable<OTSignalEvent>`
-- [Listens to signals](https://tokbox.com/developer/guides/signaling/js/#receive_signals)
+- [Listens to signals in the current session](https://tokbox.com/developer/guides/signaling/js/#receive_signals)
 - Returns an [OTSignalEvent](https://tokbox.com/developer/sdks/js/reference/SignalEvent.html)
 
 `onReconnecting(): Observable<OTEvent>`
