@@ -1,0 +1,58 @@
+Opentok service currently supports video chat only between two entities.
+This service offers the following methods necessary to handle the basic flow of a video chat:
+
+`isWebRTCSupported():boolean`
+- [Checks if the system supports OpenTok for WebRTC.](https://tokbox.com/developer/sdks/js/reference/OT.html#checkSystemRequirements) 
+
+`connectToSession(sessionId: string, token: string):Observable<OTSession> `
+- Initializes a session for the given session id 
+- Connects to the session with the specified token
+- Returns the new session to which a connection was established as an observable value.
+
+`call(publisherTag?: string, publisherProperties?:{}):Observable<boolean> `
+- [Initializes a publisher](https://tokbox.com/developer/sdks/js/reference/OT.html#initPublisher)
+- [Publishes the new publisher to the active session](https://tokbox.com/developer/sdks/js/reference/Session.html#publish)
+- Returns always observable with value true, unless an error occurs
+
+`hangUp():void`
+- [Stops publishing streams to session](https://tokbox.com/developer/sdks/js/reference/Session.html#unpublish)
+- [Unsubscribes local subscriber from the current session](https://tokbox.com/developer/sdks/js/reference/Session.html#unsubscribe)
+- [Stops listening to all events in the current session](https://tokbox.com/developer/sdks/js/reference/OT.html#off)
+- [Disconnects from the session](https://tokbox.com/developer/sdks/js/reference/Session.html#disconnect)
+- [Stops listening to all publisher events](https://tokbox.com/developer/sdks/js/reference/Publisher.html#off)
+- [Destroys publisher](https://tokbox.com/developer/sdks/js/reference/Publisher.html#destroy)
+- [Stops listening to all subscriber events](https://tokbox.com/developer/sdks/js/reference/Subscriber.html#off)
+
+`publishVideo(show: boolean):void`
+- [Publishes or unpublished a video stream depending on the show parameter](https://tokbox.com/developer/sdks/js/reference/Publisher.html#publishVideo)
+
+`onIncomingCall(subscriberTag?: string, subscriberProperties?: {}): Observable<OTStreamEvent>` 
+- [Listens to streamCreated event and subscribes to the stream](https://tokbox.com/developer/sdks/js/reference/Session.html#subscribe)
+-Returns [OTStreamEvent](https://tokbox.com/developer/sdks/js/reference/StreamEvent.html) as an observable value.
+
+`onEndCall(): Observable<OTConnectionEvent> `
+- [Listens to connectionDestroyed events](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html)
+- Returns [OTConnectionEvent](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html) as an observable value.
+
+onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent> 
+- [Listens to sessionDisconnected events and filters them by the reason **networkDissconnected**](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html)
+- Returns [OTSessionDisconnectEvent](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html) as an observable value.
+   
+`getSubscriberScreenshot():string`
+- [Returns the base-64-encoded string of PNG data representing the Subscriber video](https://tokbox.com/developer/sdks/js/reference/Subscriber.html#getImgData) 
+
+`onVideoChanged(): Observable<OTStreamPropertyChangedEvent> `
+- Listens to streamPropertyChanged event and filters only the video value changes
+- Returns [OTStreamPropertyChangedEvent](https://tokbox.com/developer/sdks/js/reference/StreamPropertyChangedEvent.html) as an observable value.
+
+`sendSignal(signalType: string, data?: string): Observable<boolean>` 
+
+`onSignal(signalType: string):Observable<OTSignalEvent>`
+
+`onReconnecting(): Observable<OTEvent>` 
+
+`onReconnected(): Observable<OTEvent>` 
+
+`onOpenMediaAccessDialog(): Observable<OTEventBase>` 
+
+`onMediaAccessDenied(): Observable<OTEventBase>` 
