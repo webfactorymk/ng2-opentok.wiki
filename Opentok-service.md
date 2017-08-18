@@ -38,7 +38,7 @@ Here is the documentation of the offered methods:
 - Returns [OTConnectionEvent](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html) as an observable value.
 
 onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent> 
-- [Listens to sessionDisconnected events and filters them by the reason **networkDissconnected**](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html)
+- Listens to [sessionDisconnected events](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html) and filters them by the reason **networkDissconnected**
 - Returns [OTSessionDisconnectEvent](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html) as an observable value.
    
 `getSubscriberScreenshot():string`
