@@ -12,7 +12,7 @@ This service offers the following methods necessary to handle the basic flow of 
 `call(publisherTag?: string, publisherProperties?:{}):Observable<boolean> `
 - [Initializes a publisher](https://tokbox.com/developer/sdks/js/reference/OT.html#initPublisher)
 - [Publishes the new publisher to the active session](https://tokbox.com/developer/sdks/js/reference/Session.html#publish)
-- Returns always observable with value true, unless an error occurs
+- Returns always observable with value true
 
 `hangUp():void`
 - [Stops publishing streams to session](https://tokbox.com/developer/sdks/js/reference/Session.html#unpublish)
@@ -45,14 +45,22 @@ onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent>
 - Listens to streamPropertyChanged event and filters only the video value changes
 - Returns [OTStreamPropertyChangedEvent](https://tokbox.com/developer/sdks/js/reference/StreamPropertyChangedEvent.html) as an observable value.
 
-`sendSignal(signalType: string, data?: string): Observable<boolean>` 
+`sendSignal(signalType?: string, data?: string): Observable<boolean>` 
+- [Sends signal to everybody in the session](https://tokbox.com/developer/sdks/js/reference/Session.html#signal)
+- Returns always observable with value true
 
-`onSignal(signalType: string):Observable<OTSignalEvent>`
+`onSignal(signalType?: string):Observable<OTSignalEvent>`
+- [Listens to signals](https://tokbox.com/developer/guides/signaling/js/#receive_signals)
+- Returns an [OTSignalEvent](https://tokbox.com/developer/sdks/js/reference/SignalEvent.html)
 
-`onReconnecting(): Observable<OTEvent>` 
+`onReconnecting(): Observable<OTEvent>`
+- [Listens to sessionReconnecting event](https://tokbox.com/developer/sdks/js/reference/Session.html#event:sessionReconnecting)
 
 `onReconnected(): Observable<OTEvent>` 
+- [Listens to sessionReconnected event](https://tokbox.com/developer/sdks/js/reference/Session.html#event:sessionReconnected)
 
 `onOpenMediaAccessDialog(): Observable<OTEventBase>` 
+- [Listens to accessDialogOpened event, dispatched when the user has clicked the Allow button, granting the app access to the camera and microphone.](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events)
 
 `onMediaAccessDenied(): Observable<OTEventBase>` 
+- [Listens to accessDenied event, dispatched when the user has clicked the Deny button, preventing the app from having access to the camera and microphone.](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events)
