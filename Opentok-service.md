@@ -1,4 +1,5 @@
 Opentok service currently supports video chat only between two entities.
+### **It can be used to shorten the implementation logic for the developers, BUT is not required. You can use the models directly, according to your own needs.**
 
 This service offers the methods necessary to handle the basic flow of a video chat. Some of the methods from the Opentok.js library are combined in one method in a flow required from the documentation. This service basically adds an  abstraction layer to eliminate the extra implementations for the developers. 
 
