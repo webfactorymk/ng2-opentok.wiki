@@ -13,8 +13,11 @@ Here is the documentation of the offered methods:
 - Connects to the session with the specified token
 - Returns the new session to which a connection was established as an observable value.
 
-`call(publisherTag?: string, publisherProperties?:{}):Observable<boolean> `
+`initCaller(publisherTag?: string, publisherProperties?: {}): Observable<OTPublisher> `
 - [Initializes a publisher](https://tokbox.com/developer/sdks/js/reference/OT.html#initPublisher)
+- Returns observable publisher object
+
+`call():Observable<boolean> `
 - [Publishes the new publisher to the active session](https://tokbox.com/developer/sdks/js/reference/Session.html#publish)
 - Returns always observable with value true
 
@@ -38,7 +41,7 @@ Here is the documentation of the offered methods:
 - [Listens to connectionDestroyed events](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html)
 - Returns [OTConnectionEvent](https://tokbox.com/developer/sdks/js/reference/ConnectionEvent.html) as an observable value.
 
-onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent> 
+`onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent> `
 - Listens to [sessionDisconnected events](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html) and filters them by the reason **networkDissconnected**
 - Returns [OTSessionDisconnectEvent](https://tokbox.com/developer/sdks/js/reference/SessionDisconnectEvent.html) as an observable value.
    
@@ -69,6 +72,17 @@ onNetworkFailedForPublisher(): Observable<OTSessionDisconnectEvent>
 - Listens to [accessDialogOpened event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the user has clicked the Allow button, granting the app access to the camera and microphone.
 - Returns a basic [event](https://tokbox.com/developer/sdks/js/reference/Event.html)
 
+`onClosedMediaAccessDialog(): Observable<OTEvent>`
+- Listens to [accessDialogClosed event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the Allow/Deny box is closed. (This is the dialog box in which the user can grant the app access to the camera and microphone.)
+
 `onMediaAccessDenied(): Observable<OTEvent>` 
 - Listens to [accessDenied event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the user has clicked the Deny button, preventing the app from having access to the camera and microphone.
 - Returns a basic [event](https://tokbox.com/developer/sdks/js/reference/Event.html)
+
+`onMediaAccessAllowed(): Observable<OTEvent>`
+- Listens to [accessAllowed event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events), dispatched when the user has clicked the Allow button, granting the app access to the camera and microphone. The Publisher object has an accessAllowed property which indicates whether the user has granted access to the camera and microphone.
+- Returns a basic [event](https://tokbox.com/developer/sdks/js/reference/Event.html)
+
+`onAudioLevelUpdated(): Observable<OTAudioLevelUpdatedEvent>` 
+- Listens to [audioLevelUpdated event](https://tokbox.com/developer/sdks/js/reference/Publisher.html#events),
+dispatched periodically to indicate the publisher's audio level. The event is dispatched up to 60 times per second, depending on the browser. The audioLevel property of the event is audio level, from 0 to 1.0. See AudioLevelUpdatedEvent for more information.
